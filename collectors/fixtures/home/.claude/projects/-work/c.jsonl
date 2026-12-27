@@ -1,0 +1,7 @@
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:10.000Z", "message": {"role": "user", "content": "please fix\n<pasted_content id=\"1\">\nlong log\n</pasted_content id=\"1\">"}}
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:11.000Z", "message": {"role": "user", "content": "<command-name>/model</command-name>"}}
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:12.000Z", "message": {"role": "user", "content": "injected"}, "isMeta": true}
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:13.000Z", "message": {"role": "user", "content": "subagent brief"}, "isSidechain": true}
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:14.000Z", "message": {"role": "user", "content": [{"type": "tool_result", "content": "output"}]}}
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:15.000Z", "message": {"role": "user", "content": "scripted prompt"}, "entrypoint": "sdk-cli"}
+{"type": "user", "sessionId": "cc-1", "cwd": "/work", "timestamp": "2026-12-01T10:00:16.000Z", "message": {"role": "user", "content": "[Request interrupted by user]"}}

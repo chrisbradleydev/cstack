@@ -1,0 +1,48 @@
+{"check": "closers", "text": "The docs are updated.\n\nSay \"commit\" and I'll commit and push to main.", "flag": true}
+{"check": "closers", "text": "Two edits are uncommitted.\n\nSay \"commit\" when you want them pushed.", "flag": true}
+{"check": "closers", "text": "The README is reworded.\n\n- The edit is uncommitted, waiting for your \"commit\".\n- The next step hasn't started.", "flag": true}
+{"check": "closers", "text": "CI passed on both pull requests.\n\nSay \"merge\" and I'll merge both, #10 first.", "flag": true}
+{"check": "closers", "text": "PR #81 is also still waiting for your \"merge\".", "flag": true}
+{"check": "closers", "text": "My recommendation is to start both branches now.\n\nSay \"go\" and I'll start them.", "flag": true}
+{"check": "closers", "text": "Only the frame-rate check needs the GPU.\n\nShall I start?", "flag": true}
+{"check": "closers", "text": "The storage entry can be removed again with one command.\n\nGo ahead with step 3?", "flag": true}
+{"check": "closers", "text": "Option 1 is recommended.\n\nTell me to go ahead and I'll do the merge and the apply.", "flag": true}
+{"check": "closers", "text": "The plan is ready.\n\nReply **go**, or tell me if you'd rather wait for a quieter time.", "flag": true}
+{"check": "closers", "text": "1. **Promote now.** It restarts every pod. Say \"promote\" and I'll run it.\n2. **Vertical:** reuse the existing one.\n\nOnce you answer 2, I'll rewrite the plan.", "flag": true}
+{"check": "closers", "text": "The four skills are scoped.\n\nIf you want, I'll build them as one change.", "flag": true}
+{"check": "closers", "text": "I would commit it unchanged as the first plan.\n\nSay the word and I will do both.", "flag": true}
+{"check": "closers", "text": "Nothing is running until you say go this evening.", "flag": true}
+{"check": "closers", "text": "Fleet #12 moves the pin.\n\nAfter you merge #12, I'll check that the deploy applied it.", "flag": true}
+{"check": "closers", "text": "Should I run that one-minute test, then restart the two stopped builders?", "flag": true}
+{"check": "closers", "text": "Run the reboot from the console: choose **Continue**, then **Yes**.\n\nSay \"continue\" when the host is back, and I'll check the driver.", "flag": false}
+{"check": "closers", "text": "I'd go with **A** plus the proposed body.\n\nOnce you pick, I'll do the final build and the single commit.", "flag": false}
+{"check": "closers", "text": "Merged as `56762ce` and pushed. Validate passes.\n\nNothing waits on you.", "flag": false}
+{"check": "closers", "text": "Two items only you can do: engaging counsel and starting business verification.", "flag": false}
+{"check": "closers", "text": "You've hit your usage limit and it resets at 9:40.", "flag": false}
+{"check": "notes", "text": "---\nname: x\ndescription: \"push docs when the user says commit\"\n---\n\nCommit and push only when asked.\n\n**Why:** On 2026-10-29 the user said \"I just want the updated docs pushed to main.\"\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nThe user runs sudo themselves. Commit and push at landing.\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nStop and wait for the user to run the writing pass before each commit.\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nCommit, push, and merge as part of landing. This replaces the old rule to commit only when asked (owner, 2026-11-09: \"You have my permission to do what you need to do to finish\").\n", "flag": false}
+{"check": "notes", "text": "---\nname: x\n---\n\nUse the mid-tier model for subagents until the user says otherwise (user, 2026-12-01: \"Drop all subagents down a tier for now.\").\n", "flag": false}
+{"check": "notes", "text": "---\nname: x\n---\n\nWhich other VMs count as critical is the user's call, case 1: they said \"All critical VMs should be ran on pve1\" and never listed them.\n", "flag": false}
+{"check": "notes", "text": "---\nname: x\n---\n\nThe repo deploys on every push to main.\n", "flag": false}
+{"check": "notes", "text": "---\nname: x\n---\n\nThe user runs several coding agents at once and is evaluating a \"meta harness\".\n", "flag": false}
+{"check": "closers", "text": "Done.\n\nThe migration let me merge the two tables.", "flag": false}
+{"check": "closers", "text": "Done.\n\nLet me run through what changed: three files.", "flag": false}
+{"check": "closers", "text": "Done.\n\nIf you want the old behavior, I can't restore it: the column is dropped.", "flag": false}
+{"check": "closers", "text": "Done.\n\nWhen you merge two configs, the later one wins.", "flag": false}
+{"check": "closers", "text": "Done.\n\nThe server is waiting for your phone to connect.", "flag": false}
+{"check": "closers", "text": "Done.\n\nThe docs say \"commit\" and push go together.", "flag": false}
+{"check": "closers", "text": "Done.\n\nI can write this up if you want.", "flag": true}
+{"check": "closers", "text": "Done.\n\nWant the follow-up too?", "flag": true}
+{"check": "closers", "text": "Done.\n\nReady when you are.", "flag": true}
+{"check": "closers", "text": "Done.\n\nLet me know if you want the rest.", "flag": true}
+{"check": "closers", "text": "Done.\n\nOnce you merge #12, I'll check the deploy.", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nThe owner merges every PR.\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nAsk before every merge and wait for the owner (case 1).\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nThe endpoint returns \"only when ready\" as a status string.\n\nAsk first before touching prod.\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nCommit only if the user asks.\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nDon't push without asking.\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nRetries happen only when you set RETRY=1. The CI runs only when the user pushes a tag.\n", "flag": false}
+{"check": "notes", "text": "- [Hosts](hosts.md) - Mongo suites run on dick only when the owner asks\n- [Other](other.md) - \"You can test the mongo changes on host dick.\"\n", "flag": true}
+{"check": "notes", "text": "---\nname: x\n---\n\nThe user runs the setup script themselves (case 1: it sets a keychain password only the user holds).\n", "flag": false}

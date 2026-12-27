@@ -1,0 +1,99 @@
+# Notice
+
+cstack, Copyright (c) 2026 Chris Bradley
+
+cstack is MIT licensed, except for the two skills copied from other projects
+under the Apache License 2.0. This file lists the text and code that cstack
+takes from other authors. Each skill also carries its own LICENSE, because each
+skill can be installed on its own.
+
+## Adapted: pstack, by Lauren Tan (poteto)
+
+- Source: https://github.com/cursor/plugins/tree/main/pstack
+- License: MIT
+
+These cstack skills are modified versions of pstack skills, or contain text
+from them:
+
+| cstack skill | pstack source |
+| --- | --- |
+| `blast-radius` | `blast-radius` |
+| `decision-log` | `show-me-your-work`, including `log.sh` |
+| `principle-attack-the-premise` | `principle-attack-the-premise` |
+| `principle-encode-lessons-in-structure` | `principle-encode-lessons-in-structure`, `correct` |
+| `principle-never-block-on-the-human` | `principle-never-block-on-the-human` |
+| `principle-no-comments` | `no-comments`, `comment-sicko` (agent) |
+| `principle-prove-it-works` | `principle-prove-it-works`, `principle-test-behavior-not-implementation`, `tdd` |
+| `sharpen` | `sharpen` |
+| `status` | `ketchup` |
+| `technical-writing` | `technical-writing` |
+| `unslop` | `unslop` |
+| `why` | `why` |
+
+    MIT License
+
+    Copyright (c) 2026 Lauren Tan
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+## Adapted: tstack, by Theo Browne (t3dotgg)
+
+- Source: https://github.com/t3dotgg/tstack
+- License: MIT
+
+| cstack skill | tstack source |
+| --- | --- |
+| `land` | `full-send`, `full-stop` |
+
+    MIT License
+
+    Copyright (c) 2026 Theo Browne
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+## Copied: Herdr skill, by Ogulcan Celik and the Herdr contributors
+
+- Source: https://github.com/herdrdev/herdr/tree/master/skills/herdr
+- License: Apache License 2.0. See `skills/herdr/LICENSE`.
+
+`skills/herdr/SKILL.md` is an unmodified copy.
+
+## Copied: Hugging Face CLI skill, by Hugging Face and the huggingface_hub contributors
+
+- Source: https://github.com/huggingface/skills/tree/main/skills/hf-cli
+- License: Apache License 2.0. See `skills/hf-cli/LICENSE`.
+
+`skills/hf-cli/SKILL.md` is an unmodified copy, except that the newline at the
+end of the file is missing.

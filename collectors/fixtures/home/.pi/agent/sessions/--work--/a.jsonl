@@ -1,0 +1,7 @@
+{"type": "session", "version": 3, "id": "pi-1", "timestamp": "2026-12-01T10:00:00.000Z", "cwd": "/work"}
+{"type": "message", "id": "1", "parentId": null, "timestamp": "2026-12-01T10:00:01.000Z", "message": {"role": "system", "content": "injected prompt"}}
+{"type": "message", "id": "2", "parentId": "1", "timestamp": "2026-12-01T10:00:02.000Z", "message": {"role": "user", "content": [{"type": "text", "text": "use American English"}]}}
+{"type": "message", "id": "3", "parentId": "2", "timestamp": "2026-12-01T10:00:03.000Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "Done. The docs use American English."}]}}
+{"type": "message", "id": "4", "parentId": "3", "timestamp": "2026-12-01T10:00:04.000Z", "message": {"role": "toolResult", "content": [{"type": "text", "text": "tool output"}]}}
+{"type": "message", "id": "5", "parentId": "4", "timestamp": "2026-12-01T10:00:05.000Z", "message": {"role": "user", "content": "never guess the author"}}
+{"type": "message", "id": "6", "parentId": "5", "timestamp": "2026-12-01T10:00:06.000Z", "message": {"role": "user", "content": "my password is hunter2hunter2!"}}

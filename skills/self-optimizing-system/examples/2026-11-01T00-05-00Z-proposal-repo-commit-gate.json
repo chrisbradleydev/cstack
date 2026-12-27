@@ -1,0 +1,21 @@
+{
+  "data": {
+    "kind": "proposal",
+    "summary": "The repo's commit-only-when-asked rule stopped every task from shipping, and the user said 'commit' each time.",
+    "signal": "commit | commit and push",
+    "context": "review",
+    "outcome": "Proposed for the repo owner, because repo instructions win over cstack.",
+    "proposalType": "repo-instructions",
+    "title": "Let agents commit finished work in docs-site",
+    "rationale": "Two archived interactions show the user approving every commit without changes.",
+    "draft": "In AGENTS.md, replace 'Commit only when asked' with 'Commit and push finished, proven work.'",
+    "evidence": "2026-10-20T14-02-11Z-interaction-commit-on-request.json, 2026-10-28T09-40-52Z-interaction-commit-again.json",
+    "noveltyCheck": "No LEARNINGS.md row or earlier proposal covers the docs-site commit rule."
+  },
+  "metadata": {
+    "creationTimestamp": "2026-11-01T00:05:00Z",
+    "annotations": {
+      "status": "pending"
+    }
+  }
+}

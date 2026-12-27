@@ -1,0 +1,8 @@
+{"session": "fixture", "timestamp": "2026-11-15T12:00:00Z", "project": "cstack", "text": "commit", "before": "The files are staged. Say 'commit' and I'll commit them."}
+{"session": "fixture", "timestamp": "2026-11-15T12:01:00Z", "project": "cstack", "text": "run the writing pass on the staged changes", "before": "Done."}
+{"session": "fixture", "timestamp": "2026-11-15T12:02:00Z", "project": "cstack", "text": "have to ask for that every time", "before": "Done."}
+{"session": "fixture", "timestamp": "2026-11-15T12:03:00Z", "project": "cstack", "text": "to ask", "before": "Done."}
+{"session": "fixture", "timestamp": "2026-11-15T12:04:00Z", "project": "cstack", "text": "merge failed", "before": "Merged."}
+{"session": "fixture", "timestamp": "2026-11-15T12:05:00Z", "project": "cstack", "text": "go back", "before": "Done."}
+{"session": "fixture", "timestamp": "2026-11-15T12:06:00Z", "project": "cstack", "text": "merge #67", "before": "PR #67 is green."}
+{"session": "fixture", "timestamp": "2026-11-15T12:07:00Z", "project": "cstack", "text": "continue", "before": "You have hit your usage limit and it resets at 9:40."}

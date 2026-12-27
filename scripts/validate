@@ -1,0 +1,179 @@
+#!/usr/bin/env bash
+# Check every skill against the Agent Skills spec and cstack's own rules.
+# Exits nonzero if any check fails.
+set -uo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root" || exit 1
+failures=0
+vendored=(herdr hf-cli)
+maintainer="Chris Bradley"
+
+fail() {
+	echo "FAIL: $*"
+	failures=$((failures + 1))
+}
+
+is_vendored() {
+	[[ " ${vendored[*]} " == *" $1 "* ]]
+}
+
+expected_copyright_holders() {
+	local sources source
+	sources="$(sed -n 's/^  based-on: //p' "$1" | tr ',' '\n' | sed -E 's/^ *//; s,/.*,,' | sort -u)"
+	for source in $sources; do
+		case "$source" in
+		pstack) echo "Lauren Tan" ;;
+		tstack) echo "Theo Browne" ;;
+		*) echo "unknown source $source" ;;
+		esac
+	done
+	echo "$maintainer"
+}
+
+credited_authors() {
+	local name="$1" upstream
+	if is_vendored "$name"; then
+		sed -n 's/^Author: //p' "skills/$name/NOTICE"
+		return
+	fi
+	upstream="$(expected_copyright_holders "skills/$name/SKILL.md" | grep -vxF "$maintainer")"
+	echo "${upstream:-$maintainer}"
+}
+
+check_readme_lists_skill() {
+	local name="$1" row author
+	grep -qF "| [\`$name\`](skills/$name/SKILL.md) |" README.md || fail "README.md has no row for $name under Skills"
+	row="$(sed -n '/^## Credits$/,/^## License$/p' README.md | grep '^|' | grep -F "\`$name\`")"
+	if [ "$(grep -c . <<<"$row")" -ne 1 ]; then
+		fail "README.md needs exactly one Credits row for $name"
+		return
+	fi
+	while IFS= read -r author; do
+		[[ "$row" == *"$author"* ]] || fail "README.md Credits row for $name doesn't name $author"
+	done < <(credited_authors "$name")
+}
+
+check_notice_lists_sources() {
+	local name="$1" sources source rows
+	if is_vendored "$name"; then
+		grep -qF "\`skills/$name/SKILL.md\` is an unmodified copy" NOTICE || fail "NOTICE doesn't list the unmodified copy $name"
+		return
+	fi
+	sources="$(sed -n 's/^  based-on: //p' "skills/$name/SKILL.md" | tr -d ' ' | tr ',' '\n')"
+	rows="$(grep -F "| \`$name\` |" NOTICE)"
+	if [ -z "$sources" ]; then
+		[ -z "$rows" ] || fail "NOTICE lists $name, but its SKILL.md has no metadata.based-on"
+		return
+	fi
+	for source in $sources; do
+		grep -qF "\`${source#*/}\`" <<<"${rows#*| *|}" || fail "NOTICE doesn't list $source as a source of $name"
+	done
+}
+
+check_copy_is_unmodified() {
+	local name="$1" recorded actual
+	recorded="$(sed -n 's/^Git blob of SKILL.md: //p' "skills/$name/NOTICE")"
+	actual="$(git hash-object --no-filters "skills/$name/SKILL.md")"
+	[ "$actual" = "$recorded" ] || fail "skills/$name/SKILL.md changed: its git blob is $actual, and skills/$name/NOTICE records ${recorded:-none}"
+}
+
+expect_no_match() {
+	local label="$1" hits status
+	shift
+	hits="$("$@" 2>&1)"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		fail "$label:"$'\n'"$hits"
+	elif [ "$status" -ne 1 ]; then
+		fail "$label: the search itself failed:"$'\n'"$hits"
+	fi
+}
+
+comments_outside_usage_header() {
+	awk -v file="$1" '
+		header && /^#/ { next }
+		{ header = 0 }
+		/^[[:space:]]*#/ && !/:\/\// && !/^[[:space:]]*# *(shellcheck|noqa|type:|fmt:|pylint:|ruff:|pragma|prettier-ignore|eslint)/ { print file ":" NR ": " $0 }
+	' header=1 "$1"
+}
+
+for dir in skills/*/; do
+	dir="${dir%/}"
+	if ! out="$(uvx --quiet --from skills-ref==0.1.1 agentskills validate "$dir" 2>&1)"; then
+		fail "$dir: $out"
+	fi
+done
+
+for file in skills/*/SKILL.md; do
+	lines="$(wc -l <"$file")"
+	if [ "$lines" -gt 500 ]; then
+		fail "$file has $lines lines (the spec's limit is 500)"
+	fi
+done
+
+for dir in skills/*/; do
+	if [ ! -f "${dir}LICENSE" ]; then
+		fail "${dir}LICENSE is missing (each skill installs on its own)"
+	elif is_vendored "$(basename "$dir")"; then
+		[ -f "${dir}NOTICE" ] || fail "${dir}NOTICE is missing (it names the author of an unmodified copy)"
+		expect_no_match "$dir is an unmodified copy, so only its author gets credit" grep -n "$maintainer" "${dir}LICENSE" "${dir}NOTICE"
+	else
+		expected="$(expected_copyright_holders "${dir}SKILL.md")"
+		actual="$(sed -n 's/^Copyright (c) [0-9-]* //p' "${dir}LICENSE")"
+		[ "$actual" = "$expected" ] || fail "${dir}LICENSE lists these copyright holders:"$'\n'"$actual"$'\n'"metadata.based-on calls for these, in this order:"$'\n'"$expected"
+	fi
+done
+
+for dir in skills/*/; do
+	name="$(basename "$dir")"
+	check_readme_lists_skill "$name"
+	check_notice_lists_sources "$name"
+	is_vendored "$name" && check_copy_is_unmodified "$name"
+done
+
+tool_names='claude|anthropic|cursor|codex|copilot|gemini|openai|chatgpt|windsurf|aider|opencode|devin|\bcline\b|\bkiro\b|\bamp\b|\bzed\b|askuserquestion|request_user_input|subagent_type|t3 code|\bopus\b|\bsonnet\b|\bhaiku\b|\bfable\b|\bgpt-[0-9]|~/\.(claude|cursor|codex)'
+expect_no_match "tool-specific names in skills/" grep -rniE "${vendored[@]/#/--exclude-dir=}" "$tool_names" skills/
+
+em_dash="$(printf '\342\200\224')"
+en_dash="$(printf '\342\200\223')"
+expect_no_match "em or en dashes (unslop rule 13)" grep -rnIF -e "$em_dash" -e "$en_dash" --exclude-dir=.git "${vendored[@]/#/--exclude-dir=}" .
+
+for file in scripts/* collectors/*.py skills/*/scripts/*; do
+	[ -f "$file" ] || continue
+	hits="$(comments_outside_usage_header "$file")" || fail "cannot read $file"
+	[ -z "$hits" ] || fail "comments after the leading comment block (principle-no-comments):"$'\n'"$hits"
+done
+
+while IFS= read -r file; do
+	dir="$(dirname "$file")"
+	while IFS= read -r target; do
+		target="${target%%#*}"
+		[ -z "$target" ] && continue
+		[ -e "$dir/$target" ] || fail "$file links to missing $target"
+	done < <(grep -oE '\]\([^)]+\)' "$file" | sed -E 's/^\]\(//; s/\)$//' | grep -vE '^(https?:|mailto:|#)')
+done < <(find . -path ./.git -prune -o -name '*.md' -print)
+
+if ! out="$(python3 -I skills/self-optimizing-system/scripts/sos.py check skills/self-optimizing-system/examples/*.json 2>&1)"; then
+	fail "example artifacts (they pass the same checks as a real archive):"$'\n'"$out"
+fi
+
+examples=skills/self-optimizing-system/examples
+digest_out="$(CSTACK_ARCHIVE=$examples python3 -I skills/self-optimizing-system/scripts/sos.py digest "$examples/digest.jsonl" 2>&1)"
+if ! digest_diff="$(diff -u "$examples/digest.expected" - <<<"$digest_out")"; then
+	fail "the fixture digest no longer gives the expected counts:"$'\n'"$digest_diff"
+fi
+
+if ! selftest_out="$(python3 -I skills/self-optimizing-system/scripts/sos.py selftest "$examples/checks.jsonl" 2>&1)"; then
+	fail "the closer and note checks disagree with their fixtures:"$'\n'"$selftest_out"
+fi
+
+if ! collector_out="$(python3 -I collectors/selftest.py 2>&1)"; then
+	fail "the collector disagrees with its fixtures:"$'\n'"$collector_out"
+fi
+
+if [ "$failures" -gt 0 ]; then
+	echo "$failures failed checks"
+	exit 1
+fi
+echo "all checks passed"

@@ -1,0 +1,18 @@
+{
+  "data": {
+    "kind": "interaction",
+    "summary": "The user wants the writing pass to run on every changed doc and comment without being asked.",
+    "signal": "run the writing pass on the staged changes | I shouldn't have to ask for that every time",
+    "context": "implement",
+    "outcome": "The technical-writing skill now applies itself to every prose change.",
+    "theme": "writing-quality"
+  },
+  "metadata": {
+    "creationTimestamp": "2026-11-01T00:00:00Z",
+    "annotations": {
+      "source": "example session, project docs-site",
+      "priority": "high",
+      "sessions": "2"
+    }
+  }
+}

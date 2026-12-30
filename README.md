@@ -2,9 +2,9 @@
 
 cstack is a small set of [Agent Skills](https://agentskills.io/specification.md) built to let a coding agent finish work on its own. The agent proves its work, reviews it, lands it, and learns from your corrections. It stops only for the few things that need you.
 
-cstack includes other people's work. Some of these skills are my modified versions of skills by Lauren Tan and Theo Browne, two are unmodified copies from Herdr and Hugging Face, and the rest I wrote myself. [Credits](#credits) says which is which.
+cstack includes other people's work. Some of these skills are my modified versions of skills by Lauren Tan and Theo Browne, three are unmodified copies from Anomaly, Herdr, and Hugging Face, and the rest I wrote myself. [Credits](#credits) says which is which.
 
-Every skill uses only the frontmatter fields the spec defines. Apart from the two unmodified copies, no skill names a specific agent tool. A skill fires when you say its phrase or when its situation comes up, so you never need a slash command.
+Every skill uses only the frontmatter fields the spec defines. Apart from the three unmodified copies, no skill names a specific agent tool. A skill fires when you say its phrase or when its situation comes up, so you never need a slash command.
 
 ## Skills
 
@@ -47,10 +47,11 @@ Principle skills each hold one rule. The other skills cite them by name.
 | [`principle-parlance`](skills/principle-parlance/SKILL.md) | Name things the way the field's own practitioners do, and check the term at its source. |
 | [`principle-goated-prompts`](skills/principle-goated-prompts/SKILL.md) | Look up the facts, ask only what the user alone can answer, and write a brief with a testable finish line. |
 
-Tool skills teach the agent one command-line tool. Both are unmodified copies from the tool's own project.
+Tool skills teach the agent one tool or language. All are unmodified copies from that tool's own project.
 
 | Skill | What it does |
 | --- | --- |
+| [`blood`](skills/blood/SKILL.md) | Writes, tests, and ships Blood code, and works on the Blood compiler. |
 | [`herdr`](skills/herdr/SKILL.md) | Controls Herdr, a terminal multiplexer for coding agents. |
 | [`hf-cli`](skills/hf-cli/SKILL.md) | Downloads, uploads, and manages models, datasets, and jobs on the Hugging Face Hub. |
 
@@ -104,6 +105,7 @@ I'm Chris Bradley, and I maintain cstack. I've made a good-faith effort to credi
 | --- | --- | --- | --- |
 | `blast-radius`, `decision-log`, `principle-attack-the-premise`, `principle-encode-lessons-in-structure`, `principle-never-block-on-the-human`, `principle-no-comments`, `principle-prove-it-works`, `sharpen`, `status`, `technical-writing`, `unslop`, `why` | [Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | Modified | MIT |
 | `land` | [Theo Browne](https://github.com/t3dotgg/tstack) (tstack) | Modified | MIT |
+| `blood` | [Anomaly](https://github.com/anomalyco/blood) | None, unmodified copy | MIT |
 | `herdr` | [Ogulcan Celik and the Herdr contributors](https://github.com/herdrdev/herdr) | None, unmodified copy | Apache-2.0 |
 | `hf-cli` | [Hugging Face and the huggingface_hub contributors](https://github.com/huggingface/skills) | None, unmodified copy | Apache-2.0 |
 | `gd-feature`, `principle-goated-prompts`, `principle-parlance`, `principle-protect-secrets`, `principle-report-plainly`, `self-optimizing-system` | Chris Bradley | Wrote it | MIT |

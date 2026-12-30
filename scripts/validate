@@ -6,7 +6,7 @@ set -uo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root" || exit 1
 failures=0
-vendored=(herdr hf-cli)
+vendored=(blood herdr hf-cli)
 maintainer="Chris Bradley"
 
 fail() {
